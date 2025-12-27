@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Portfolio</title>
+    <style>
+        /* --- [1] 디자인 변수 설정 (색상 바꾸는 곳) --- */
+        :root {
+            --bg-color: #121212;       /* 전체 배경 (어두운 색) */
+            --card-bg: #1e1e1e;        /* 카드 배경 */
+            --text-main: #ffffff;      /* 메인 글자 */
+            --text-sub: #a0a0a0;       /* 보조 글자 */
+            --accent: #00d4ff;         /* 강조색 (네온 블루 - 기계/전기 느낌) */
+            --transition: all 0.3s ease; /* 부드러운 움직임 설정 */
+        }
+
+        /* --- [2] 기본 세팅 --- */
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Pretendard', sans-serif; /* 폰트 */
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; padding: 0; }
+
+        /* --- [3] 헤더 & 타이핑 애니메이션 --- */
+        header {
+            height: 80vh; /* 화면 높이의 80% */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .greeting {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        /* 타이핑 효과가 들어갈 커서 */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-start infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .header-desc {
+            margin-top: 20px;
+            color: var(--text-sub);
+            max-width: 600px;
+        }
+
+        /* --- [4] 섹션 공통 스타일 --- */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+            margin-bottom: 40px;
+            padding-bottom: 5px;
+        }
+
+        /* --- [5] 프로젝트 그리드 (동적 카드) --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* 반응형 배치 */
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid #333;
+            transition: var(--transition); /* 움직임 적용 */
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 마우스 올렸을 때 효과 (핵심) */
+        .card:hover {
+            transform: translateY(-10px); /* 위로 붕 뜨는 효과 */
+            border-color: var(--accent);  /* 테두리 색 변경 */
+            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.1); /* 네온 그림자 */
+        }
+
+        .card h3 { margin-top: 0; }
+        .card p { color: var(--text-sub); font-size: 0.9rem; }
+        
+        .tech-stack {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tech-badge {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        /* --- [6] 버튼 스타일 --- */
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 25px;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            color: #000;
+        }
+
+        /* --- [7] 하단 --- */
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            border-top: 1px solid #333;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <span class="greeting">Hello, I am</span>
+            <h1>
+                <span id="typing-text"></span><span class="typing-cursor"></span>
+            </h1>
+            <p class="header-desc">
+                기계공학적 지식과 데이터 분석 능력을 결합하여<br>
+                효율적인 시스템을 설계하는 엔지니어 홍길동입니다.
+            </p>
+            <a href="#projects" class="btn">View My Projects ↓</a>
+        </header>
+
+        <section id="skills">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="project-grid">
+                <div class="card">
+                    <h3>⚙️ Mechanical Design</h3>
+                    <p>CATIA, SolidWorks를 활용한 3D 모델링 및 도면 작성. 기구학적 해석 능력 보유.</p>
+                </div>
+                <div class="card">
+                    <h3>💻 Simulation & Analysis</h3>
+                    <p>ANSYS, MATLAB을 이용한 구조/열 유동 해석 및 최적화 설계 경험.</p>
+                </div>
+                <div class="card">
+                    <h3>📊 Data & Programming</h3>
+                    <p>Python (Pandas, Scikit-learn)을 활용한 실험 데이터 분석 및 시각화.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title">Projects</h2>
+            <div class="project-grid">
+                
+                <div class="card">
+                    <h3>자율주행 RC카 설계</h3>
+                    <p>Raspberry Pi와 카메라 센서를 활용하여 차선을 인식하고 주행하는 RC카 제작 프로젝트입니다.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">SolidWorks</span>
+                        <span class="tech-badge">3D Printing</span>
+                    </div>
+                    <a href="#" class="btn" style="padding: 5px 15px; font-size: 0.8rem; margin-top:15px;">GitHub ></a>
+                </div>
+
+                <div class="card">
+                    <h3>소형 로봇팔 제어 시스템</h3>
+                    <p>4축 로봇팔의 역기구학(Inverse Kinematics)을 계산하고 제어하는 알고리즘을 구현했습니다.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">C++</span>
+                        <span class="tech-badge">Arduino</span>
+                        <span class="tech-badge">MATLAB</span>
+                    </div>
+                    <a href="#" class="btn" style="padding: 5px 15px; font-size: 0.8rem; margin-top:15px;">Report ></a>
+                </div>
+
+                <div class="card">
+                    <h3>열교환기 효율 최적화</h3>
+                    <p>CFD 해석을 통해 열교환기의 핀 형상을 변경하여 열전달 효율을 15% 개선했습니다.</p>
+                    <div class="tech-stack">
+                        <span class="tech-badge">ANSYS Fluent</span>
+                        <span class="tech-badge">Thermodynamics</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="contact" style="text-align: center;">
+            <h2 class="section-title">Contact Me</h2>
+            <p style="color: var(--text-sub); margin-bottom: 30px;">
+                새로운 프로젝트나 협업 제안은 언제나 환영합니다.
+            </p>
+            <a href="mailto:email@example.com" class="btn">Send Email</a>
+            <br><br>
+            <div style="font-size: 1.5rem; margin-top: 20px;">
+                <a href="#" style="margin: 0 10px;">GitHub</a> / 
+                <a href="#" style="margin: 0 10px;">LinkedIn</a> / 
+                <a href="#" style="margin: 0 10px;">Blog</a>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2024 Hong Gil Dong. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        const textToType = "Mechanical Engineer."; // 타이핑 될 글자
+        const typeTarget = document.getElementById('typing-text');
+        let i = 0;
+
+        function typeWriter() {
+            if (i < textToType.length) {
+                typeTarget.innerHTML += textToType.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100); // 속도 조절 (숫자가 클수록 느림)
+            }
+        }
+
+        // 페이지 로드 후 0.5초 뒤에 타이핑 시작
+        window.onload = function() {
+            setTimeout(typeWriter, 500);
+        };
+    </script>
+</body>
+</html>
